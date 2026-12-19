@@ -1,0 +1,1 @@
+A web-based project management application designed to help users organize projects, manage tasks, track progress, and monitor productivity. Built using HTML, CSS, and JavaScript, the application features an interactive dashboard, task management, project creation, priority levels, progress tracking, and local data storage.
