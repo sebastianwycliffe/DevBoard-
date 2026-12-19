@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBoard — Project Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <span>DevBoard</span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav>
+            <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+            <a class="nav-item" href="#projects">▤ <span>Projects</span></a>
+            <a class="nav-item" href="#tasks">☷ <span>My Tasks</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">AW</div>
+                <div>
+                    <strong>Workspace</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <button class="primary-btn" onclick="openProjectModal()">
+                + New Project
+            </button>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">PROJECT MANAGEMENT</p>
+                <h2>Manage your work.<br><span>Stay focused.</span></h2>
+                <p class="welcome-text">Track your projects, organize tasks and keep everything moving forward.</p>
+            </div>
+            <div class="welcome-art">DEV<br>BOARD<span>.</span></div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Projects</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="totalProjects">0</h2>
+                <small>All your projects</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon">☷</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <small>Across all projects</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <span class="stat-icon blue">◷</span>
+                </div>
+                <h2 id="activeTasks">0</h2>
+                <small>Currently working on</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <small>Successfully finished</small>
+            </div>
+        </section>
+
+        <section class="content-section" id="projects">
+            <div class="section-heading">
+                <div>
+                    <h3>My Projects</h3>
+                    <p>Overview of your ongoing work.</p>
+                </div>
+                <button class="text-btn" onclick="openProjectModal()">View / Add Projects →</button>
+            </div>
+
+            <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <section class="content-section" id="tasks">
+            <div class="section-heading">
+                <div>
+                    <h3>Recent Tasks</h3>
+                    <p>Keep track of what needs to get done.</p>
+                </div>
+                <button class="primary-btn small" onclick="openTaskModal()">+ Add Task</button>
+            </div>
+
+            <div class="task-panel">
+                <div class="task-filters">
+                    <input type="text" id="searchInput" placeholder="Search tasks..." oninput="renderTasks()">
+
+                    <select id="filterStatus" onchange="renderTasks()">
+                        <option value="All">All Status</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TASK NAME</th>
+                                <th>PROJECT</th>
+                                <th>PRIORITY</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 DevBoard. All rights reserved.</span>
+            <span>Built for better productivity.</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h3>Create Project</h3>
+                <p>Add a new project to your workspace.</p>
+            </div>
+            <button class="close-btn" onclick="closeModals()">×</button>
+        </div>
+
+        <form id="projectForm">
+            <label>Project Name</label>
+            <input type="text" id="projectName" placeholder="e.g. Website Development" required>
+
+            <label>Description</label>
+            <textarea id="projectDescription" placeholder="What is this project about?"></textarea>
+
+            <button class="primary-btn full" type="submit">Create Project</button>
+        </form>
+    </div>
+</div>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="taskModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h3>Add New Task</h3>
+                <p>Create a task and assign its status.</p>
+            </div>
+            <button class="close-btn" onclick="closeModals()">×</button>
+        </div>
+
+        <form id="taskForm">
+            <label>Task Name</label>
+            <input type="text" id="taskName" placeholder="e.g. Build login page" required>
+
+            <label>Project</label>
+            <select id="taskProject" required></select>
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+
+            <label>Status</label>
+            <select id="taskStatus">
+                <option>To Do</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+            </select>
+
+            <button class="primary-btn full" type="submit">Add Task</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
